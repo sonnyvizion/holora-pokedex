@@ -1,0 +1,158 @@
+.search-results-page { padding: 16px 0; }
+
+.search-header { margin-bottom: 28px; }
+
+.search-header button {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.search-header button:hover {
+  background: rgba(255,255,255,0.1);
+  color: var(--text);
+  opacity: 1;
+}
+
+.search-header h1 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.search-header p { color: var(--text-muted); font-size: 13px; }
+
+.error-msg { color: var(--red); padding: 16px; }
+
+.no-results { text-align: center; padding: 80px 20px; color: var(--text-muted); }
+.no-results p:first-child { font-size: 16px; font-weight: 700; color: var(--text-soft); margin-bottom: 8px; }
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 16px;
+}
+
+.card-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  animation: fade-up 0.4s ease both;
+}
+
+.card-item:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(59,130,246,0.2);
+}
+
+.card-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.06) 50%, transparent 60%);
+  background-size: 200% 100%;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+.card-item:hover::after {
+  opacity: 1;
+  animation: shimmer 1.2s ease infinite;
+}
+
+.card-item:nth-child(1)  { animation-delay: 0.02s; }
+.card-item:nth-child(2)  { animation-delay: 0.04s; }
+.card-item:nth-child(3)  { animation-delay: 0.06s; }
+.card-item:nth-child(4)  { animation-delay: 0.08s; }
+.card-item:nth-child(5)  { animation-delay: 0.10s; }
+.card-item:nth-child(6)  { animation-delay: 0.12s; }
+.card-item:nth-child(n+7) { animation-delay: 0.14s; }
+
+.card-thumbnail { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+.card-thumbnail-placeholder { width: 100%; aspect-ratio: 3/4; background: var(--surface-2); }
+
+.card-item-info {
+  padding: 10px 12px 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.card-item-info h3 {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.card-item-set { font-size: 10px; color: var(--text-muted); font-weight: 500; }
+
+.card-item-prices { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+
+.price-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.price-pill.eur {
+  background: linear-gradient(135deg, #1e3a5f, #1a2e50);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+.price-pill.usd {
+  background: linear-gradient(135deg, #1a3a2a, #152d22);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.price-pill-label {
+  font-size: 9px;
+  font-weight: 700;
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-soft);
+}
+
+.price-pill-value {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.price-pill.usd .price-pill-value { color: #6ee7b7; }
+.price-na { font-size: 10px; color: var(--text-muted); font-style: italic; }
+
+.price-loading { display: flex; gap: 4px; padding: 6px 0; align-items: center; }
+
+.price-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.price-dot:nth-child(2) { animation-delay: 0.2s; }
+.price-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.2; transform: scale(0.7); }
+  50%       { opacity: 1;   transform: scale(1); }
+}
